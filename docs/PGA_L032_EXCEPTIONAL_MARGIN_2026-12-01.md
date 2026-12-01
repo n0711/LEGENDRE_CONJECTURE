@@ -22,9 +22,9 @@ cited below, not ERH, pair correlation or independence of zero phases.
 
 Saffari and Vaughan, *On the fractional parts of x/n and related
 sequences II*, Ann. Inst. Fourier 27(2), 1-30 (1977), Lemma 6, (6.20),
-printed page 24, [DOI](https://doi.org/10.5802/aif.649),
+printed pages 20, 24–25, [DOI](https://doi.org/10.5802/aif.649),
 [original PDF](https://www.numdam.org/article/AIF_1977__27_2_1_0.pdf).
-The original equation was checked visually. Under RH, for 0<H<=X,
+Source correction (2026-12-01): the scanned (6.20) prints H^2 X, not H X. The stronger bound used below follows from (6.4) and (6.21), as detailed in PGA_L033_WIDE_KERNEL_2026-12-01.md. Under RH, for 1<=H<=X/6 and X>=4,
 \[
 \int_X^{2X}|\vartheta(t+H)-\vartheta(t)-H|^2\,dt
 \ll HX\log^2(2X/H),\qquad
