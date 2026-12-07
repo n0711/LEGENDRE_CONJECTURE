@@ -45,10 +45,11 @@ C_{n,k(n)}(4k(n)(n+1))\le(1-\epsilon)n
 \]
 for fixed \(\epsilon>0\) and all sufficiently large n.
 
-PGA-L029 provides an audited fixed-k truncation form.  PGA-L030 remains
-constant-dependent until the Stieltjes/N(T) tails are written with explicit
-admissible constants.  PGA-L028 remains incomplete until the generalized
-kernel principal term and remainder are fixed.
+PGA-L028 and PGA-L030 now have written derivations in
+[PGA adaptive kernel audit](PGA_ADAPTIVE_KERNEL_ERH_AUDIT_2026-11-30.md).
+The wider kernel, exceptional-set bounds, Fourier limitation and semiprime
+upper bounds are indexed in the [7 December checkpoint](RESEARCH_CHECKPOINT_2026-12-07.md).
+These are not new Lean certificates. None establishes a uniform signed margin.
 
 Find a bound exploiting the phases `-n² mod d` across the full signed
 Möbius sum, or an upper bound for the *aggregate* disjoint semiprime

@@ -35,7 +35,9 @@ def test_pga_identity_and_degree_limit(n):
     independent_primes = [m for m in range(n * n + 1, upper + 1) if trial_prime(m)]
 
     result = analyze(n)
-    assert result["H"] == 0
+    assert result["H"] == result["W"] == 0
+    assert result["E"] == result["degree_one"] == result["R"] - result["L"]
+    assert result["G"] == 3 * result["L"]
     assert result["L"] == len(independent_primes)
     assert result["R"] == sum(
         all((n * n + offset) % p for p in primes if p <= cutoff)
@@ -45,14 +47,15 @@ def test_pga_identity_and_degree_limit(n):
     assert 3 * result["R"] + 2 * result["W"] - 3 * result["E"] == 3 * result["L"] - result["W"]
     assert result["G"] > 0
 
-    # The residual graph is degree at most two after the cube-root cutoff.
+    # The implemented graph contains only prime vertices p <= n.
     for m in range(n * n + 1, upper + 1):
         if all(m % p for p in primes if p <= cutoff):
-            degree = sum(p > cutoff and p < m and m % p == 0 for p in primes)
-            assert degree <= 2
+            degree = sum(cutoff < p <= n and m % p == 0 for p in primes)
+            assert degree == int(not trial_prime(m))
+            assert degree <= 1
 
 
-def test_degree_two_is_not_always_p_squared_q():
+def test_all_factor_graph_degree_two_is_not_always_p_squared_q():
     n = 3
     upper = n * n + 2 * n
     cutoff = cube_root_floor(upper)
@@ -60,6 +63,7 @@ def test_degree_two_is_not_always_p_squared_q():
     m = 15
     divisors = [p for p in segmented_sieve(upper) if cutoff < p < m and m % p == 0]
     assert divisors == [3, 5]
+    assert [p for p in divisors if p <= n] == [3]
     exponents = []
     for p in divisors:
         exponent = 0
