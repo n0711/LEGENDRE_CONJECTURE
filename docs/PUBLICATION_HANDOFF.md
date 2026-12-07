@@ -1,6 +1,10 @@
 # Publication handoff
 
-**ESTABLISHED / PUBLICATION PLANNING — 2026-11-25**
+**PUBLICATION PLANNING — 2026-11-25; checkpoint 2026-12-07**
+
+See the [current research checkpoint](RESEARCH_CHECKPOINT_2026-12-07.md)
+for subsequent written derivations and review limits. The older inventory
+below is historical where superseded by that checkpoint.
 
 ## Proposed title and author
 
@@ -43,7 +47,7 @@ status tags.
 - Fixed odd Bonferroni depth obstruction.
 - Loop initialization, maintenance, termination and state classification.
 - PGA-L007: non-isolated vertices have incident edges.
-- PGA-L008: residual degree is at most two after the cube-root cutoff.
+- PGA-L008: residual degree is at most two in the all-factor graph after the cube-root cutoff; at most one in the implemented graph restricted to primes at most n.
 - PGA-L009: \(L=R-E+W-H\) and \(L\ge R-E+2W/3\).
 - PGA-L029, form verified: fixed-k tail
   \(O_k(n^k\log T/T^{k-1})\), constants remain pending.
@@ -117,7 +121,7 @@ technical comparison.
 - Binary input length: \(b=\Theta(\log n)\); these algorithms are exponential
   in \(b\).
 - **ESTABLISHED:** residual graph edges are counted implicitly while enumerating prime
-  multiples; maximum candidate degree is two after the cube-root cutoff.
+  multiples; maximum candidate degree is one in the implemented graph after the cube-root cutoff.
 - Adaptive zero evaluation: \(\Theta(n\log n\log\log n)\), excluding
   zero generation and certified arithmetic.
 - Master Theorem: applicable only to balanced recursive cube-root and
@@ -156,7 +160,7 @@ RH, a zero-sum bound or L001.
 
 ## Counterexample certificates
 
-1. \(n=3,m=15=3\cdot5\): degree-two residual candidate, not \(p^2q\).
+1. \(n=3,m=15=3\cdot5\): degree-two all-factor candidate, not \(p^2q\); degree one in the implemented graph.
 2. \(S(4)=3>S(5)=2\): no monotone survivor induction.
 3. \(B_3(100)=0<S(100)=23\): fixed Bonferroni lower bound fails.
 4. `density_lower_bound(3)<0` while the exact survivor count is positive:
