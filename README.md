@@ -10,6 +10,15 @@ Lean 4.
 > claims are labeled **RH-CONDITIONAL**; formalized lemmas are labeled
 > **LEAN-CERTIFIED** in their verification record.
 
+## Current research checkpoint (7 December 2026)
+
+See the [consolidated research checkpoint](docs/RESEARCH_CHECKPOINT_2026-12-07.md)
+for the L028–L040 derivations, review boundaries, and reasons to pause the
+open-ended proof search. The actual residual graph uses only prime divisors
+up to `n`: its candidate degree is at most one, so `W=H=0` and `L=R-E`.
+The generic Lean degree identities remain valid; their higher-degree terms
+vanish in this implementation.
+
 ## Research objectives
 
 - Study whether RH or techniques associated with its formal proof can control
